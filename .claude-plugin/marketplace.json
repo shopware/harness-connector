@@ -1,7 +1,7 @@
 {
   "name": "shopware-harness-connector",
   "owner": {
-    "name": "Shopware AI Toolkit contributors"
+    "name": "Shopware"
   },
   "plugins": [
     {

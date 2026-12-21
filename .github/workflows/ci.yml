@@ -41,6 +41,7 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code@2.1.353
       - run: claude --version
       - run: claude plugin validate --strict .
+      - run: claude plugin validate --strict --profile directory .
 
   e2e:
     needs: validate
