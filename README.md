@@ -12,10 +12,12 @@ Example prompts:
 
 ## Requirements
 
-- Shopware **6.7.16** or later (the MCP server is built in).
+- Shopware **6.7.16** or later (the MCP server exists since 6.7.11; this plugin requires 6.7.16).
 - The shop reachable from your computer over HTTPS.
 - An integration key for the shop (see below).
-- MCP access for that integration: in the Shopware Administration, open your integration → Edit MCP Allowlist → Enable all capabilities.
+- MCP access for that integration: in the Shopware Administration open your integration → Edit MCP Allowlist and select the per-tool allowlist described below. On 6.7.16+ an integration without an allowlist can call no tools.
+- Shopware Cloud/SaaS is supported; the MCP server is experimental until Shopware 6.8.
+- Shopware MCP server documentation: https://developer.shopware.com/docs/products/tools/mcp-server/
 
 ## Install in Claude Code
 
@@ -30,6 +32,17 @@ Enter the Shop URL, Access key ID and Secret access key when asked. The keys are
 ## Get your integration key
 
 In the Shopware Administration: Settings → System → Integrations → Add integration. Copy the access key ID and the secret access key; the secret is shown only once. Use Administrator on a test shop and a limited role on a live shop. Ask Claude "help me connect my shop" for step-by-step guidance.
+
+### Recommended role and MCP allowlist
+
+For a live shop, use a limited role and a per-tool allowlist instead of enabling everything. The role needs read access to orders, order customers, line items, deliveries, transactions, products, categories, currencies, taxes, sales channels, state machines and customers, plus edit access to orders, deliveries, transactions and products, and create access to products; no delete or system config rights.
+
+In the integration's Edit MCP Allowlist, select:
+
+- Tools: `shopware-entity-search`, `shopware-entity-read`, `shopware-entity-schema`, `shopware-entity-aggregate`, `shopware-entity-upsert` (not `shopware-entity-delete`), `shopware-order-state`, and the discovery tools `shopware-tool-search`, `shopware-toolsets-list`, `shopware-toolset-enable`.
+- Optional when `SwagMcpMerchantTools` is installed: `merchant-order-summary`, `merchant-revenue-report`, `merchant-bestseller-report`, `merchant-storefront-search`, `merchant-product-create`.
+- Resources: `shopware://entities`, `shopware://state-machines`, `shopware://sales-channels`.
+- No delete, system-config, theme or media tools.
 
 ## Safety
 
