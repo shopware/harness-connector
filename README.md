@@ -57,9 +57,8 @@ The experimental [SwagMcpMerchantTools](https://github.com/shopware/SwagMcpMerch
 ## Contributing
 
 ```bash
-python3 scripts/check.py
-claude plugin validate .
-scripts/sw.sh "Show my open orders."
+claude plugin validate --strict .
+scripts/e2e.sh
 ```
 
 To try local changes, clone the repo and start Claude Code with the plugin loaded from your clone, from a directory outside the clone (from inside it, the folder's own `.mcp.json` would also load as a project-level MCP server):
@@ -68,7 +67,7 @@ To try local changes, clone the repo and start Claude Code with the plugin loade
 claude --plugin-dir /path/to/harness-connector
 ```
 
-Issues and pull requests welcome. Run the checks above before opening a PR. `scripts/sw.sh` reads test shop credentials from `.env.local`, which is gitignored. `.env.local` needs `SHOPWARE_URL`, `SHOPWARE_ACCESS_KEY_ID`, `SHOPWARE_SECRET_ACCESS_KEY`, `TEST_ORDER` and `TEST_PRODUCT`. `scripts/sw.sh` also needs `jq` installed.
+Issues and pull requests welcome. Run the checks above before opening a PR. `scripts/e2e.sh` creates a disposable Shopware shop with Docker, seeds demo products, customers and orders, provisions an integration and MCP allowlist, runs the MCP and Claude Code connection checks, then removes the shop. Requires Docker, `shopware-cli`, Node, and the Claude Code CLI. Set `SHOPWARE_URL`, `SHOPWARE_ACCESS_KEY_ID` and `SHOPWARE_SECRET_ACCESS_KEY` to check an existing shop instead; `--keep` leaves a disposable shop running.
 
 ## License
 
