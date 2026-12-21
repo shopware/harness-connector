@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "shopware",
-      "source": "./"
+      "source": "./plugins/shopware"
     }
   ],
   "description": "Operate your Shopware shop from your preferred AI tool: orders, products, stock, reports and much more in plain language."
