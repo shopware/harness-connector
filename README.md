@@ -34,10 +34,7 @@ In the Shopware Administration: Settings → System → Integrations → Add int
 ## Safety
 
 - The skills tell Claude to read before it writes, preview every change as a dry run and apply it only after you say yes. These are instructions to Claude, not a hard lock, so keep approving Shopware tool calls rather than allowing them permanently.
-- The plugin allows only the Shopware tools its skills use. Tools for deleting records, the system config and theme tools, admin-user tools and media upload are blocked.
-- Generic entity writes are limited to products, product categories, product visibilities and order deliveries, and to the fields the skills change. Text that needs quotes, tabs or line breaks, such as HTML product descriptions, cannot be written this way. Order, payment and delivery state changes (including refunds) and `merchant-product-create` are allowed and rely on the preview and your yes.
-- Reads are not limited by the plugin: any entity the integration's role can read, Claude can read.
-- The real limit is the integration's role in Shopware: it decides what Claude can read and write at all. On a live shop use a limited role without delete or system config rights (Claude explains which one when you ask it to help connect your shop).
+- The integration's role and its MCP allowlist set the limits: they decide which tools Claude can see and call, and which data it can read or write. On a live shop use a limited role and a minimal MCP allowlist without delete or system config rights (Claude explains which one when you ask it to help connect your shop).
 - The plugin contains no credentials. Your keys stay on your computer.
 
 ## Optional: SwagMcpMerchantTools

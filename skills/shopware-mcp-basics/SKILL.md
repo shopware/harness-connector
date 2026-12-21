@@ -85,9 +85,6 @@ Common filter types: `equals`, `equalsAny` (`value` is a list), `contains`, `ran
 - A failed call comes back as a tool error with plain text, e.g. `Entity "does_not_exist" not found. Use the shopware://entities resource for available entity names.` (older shops: JSON with `success: false` and an `error` field). Quote the error text, explain the likely cause in one sentence, suggest the fix.
 - Connection refused, 401 or 403 on every call: the connection or keys are wrong. Follow the `shopware-setup` skill.
 - A tool is still missing after enabling toolsets: say so. It may be excluded by the shop's `allowed_tools` setting or the integration's role. Do not work around it with a different entity or tool.
-- A write blocked by shopware (the error starts with "Blocked by shopware") is final. Tell the merchant what was blocked and that the change has to be made in the Shopware Administration. Never retry it through another tool, another entity or fields nested inside a payload.
-- A read-only `merchant-*` tool blocked by shopware: answer with the generic entity tools instead (`shopware-entity-search`, `-read`, `-aggregate`). Any other blocked tool (system config, theme, admin users) is final: do not fetch the same data through the entity tools.
-- "Payload format rejected by shopware": do what the message says (fix the format, or move categories and sales channels to their own entity) and resend once. If the text itself needs quotes or line breaks, tell the merchant it has to be entered in the Administration.
 - Never print the secret access key, even partially.
 
 ## Never
