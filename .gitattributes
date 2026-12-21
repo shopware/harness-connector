@@ -1,0 +1,2 @@
+# A CRLF checkout makes sh abort in the hook, which blocks every write.
+*.sh text eol=lf
