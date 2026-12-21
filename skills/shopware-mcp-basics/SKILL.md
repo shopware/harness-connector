@@ -18,10 +18,8 @@ Rules for every interaction with the shop through the `shopware` MCP server. Oth
 
 ## Session start
 
-1. Check the available tool list for `shopware-toolsets-list`.
-2. If it is available (newer shop versions): call it, then enable the toolsets the task needs with `shopware-toolset-enable`. If unsure which toolset holds a tool, call `shopware-tool-search` with a short description of the action. Do not call any other tool before its toolset is enabled.
-3. If `shopware-toolsets-list` is not available: all tools are already exposed directly with no enable step. Go straight to the task.
-4. Either way, check once per session whether any tool named `merchant-*` is in the available tool list, by scanning the tool list directly. Prefer a `merchant-*` tool where a skill names one, instead of the generic entity tools.
+1. The plugin's MCP URL selects the `entity` and `order` toolsets, plus the `merchant-*` toolsets when `SwagMcpMerchantTools` is installed. Check the available tool list for the tools the task needs.
+2. Check once per session whether any tool named `merchant-*` is in the available tool list, by scanning the tool list directly. Prefer a `merchant-*` tool where a skill names one, instead of the generic entity tools.
 
 ## Identify records by what the merchant knows
 
@@ -34,7 +32,7 @@ Rules for every interaction with the shop through the `shopware` MCP server. Oth
 
 Applies to every tool call that creates or changes data. No exceptions. It also applies when the merchant says "no need to ask", "just do it" or similar in the same message: still preview and ask once.
 
-1. Call the write tool with `dryRun: true`. `shopware-entity-upsert` takes `payload` as a JSON **string**, not a nested object — same as `criteria` in reads. Verified tools with `dryRun` (`shopware-entity-upsert`, `shopware-order-state`) default it to `true` server-side, but pass `dryRun` explicitly on every call regardless of that default. If the write tool has no `dryRun` option at all, skip this step: there is no dry run to run.
+1. Call the write tool with `dryRun: true`. `shopware-entity-upsert` takes `payload` as a JSON **string**, not a nested object — same as `criteria` in reads. Tools with `dryRun` (`shopware-entity-upsert`, `shopware-order-state`) default it to `true` server-side, but pass `dryRun` explicitly on every call regardless of that default. If the write tool has no `dryRun` option at all, skip this step: there is no dry run to run.
 2. If the dry run fails, report the error in plain words and stop. Never retry with `dryRun: false` to see what happens.
 3. Show a short preview:
    - what will change, on which records (by number or name),
@@ -58,7 +56,7 @@ A yes applies only to the preview it answers. Any new or modified change needs a
 - `shopware-entity-search` takes `entity`, `criteria` (JSON **string**, not an object), `limit`, `page` and `term`. There is no separate `includes` or `associations` parameter — put `includes` and `associations` **inside** the `criteria` JSON string.
 - Request only needed fields with `includes`, and related data with `associations`, both inside `criteria`.
 - Use `shopware-entity-read` to fetch a single known record, and `shopware-entity-schema` before building `criteria` or a `payload` for an entity you're not sure about, to check its real field names and types.
-- `shopware-entity-search` returns `{"result": [...], "_meta": {"total", "page", "limit"}}`; `shopware-entity-aggregate` returns `{"aggregations": {...}}`. Older shops wrap results as `{"success", "data", "_meta"}` instead; read `data` where `result` is missing.
+- `shopware-entity-search` returns `{"result": [...], "_meta": {"total", "page", "limit"}}`; `shopware-entity-aggregate` returns `{"aggregations": {...}}`.
 - Check `_meta.total`. If it is larger than what was fetched, either page through (increase `page` until everything is fetched) or say clearly "showing N of TOTAL". Never present one page as the complete result.
 - For counts and sums, use `shopware-entity-aggregate` (`entity`, `aggregations` as a JSON string, `filters` as a JSON string) instead of paging through everything to count — the reporting skill covers how to build aggregations.
 
@@ -82,9 +80,9 @@ Common filter types: `equals`, `equalsAny` (`value` is a list), `contains`, `ran
 
 ## Errors
 
-- A failed call comes back as a tool error with plain text, e.g. `Entity "does_not_exist" not found. Use the shopware://entities resource for available entity names.` (older shops: JSON with `success: false` and an `error` field). Quote the error text, explain the likely cause in one sentence, suggest the fix.
+- A failed call sets `isError: true` and returns the error message, e.g. `Entity "does_not_exist" not found. Use the shopware://entities resource for available entity names.`; `structuredContent.error.code` is one of `missing_privilege`, `invalid_arguments`, `not_found` or `tool_error`. Quote the error text, explain the likely cause in one sentence, suggest the fix.
 - Connection refused, 401 or 403 on every call: the connection or keys are wrong. Follow the `shopware-setup` skill.
-- A tool is still missing after enabling toolsets: say so. It may be excluded by the shop's `allowed_tools` setting or the integration's role. Do not work around it with a different entity or tool.
+- A tool named by a skill is missing from the tool list: say so. It may be excluded by the integration's MCP allowlist or role. Do not work around it with a different entity or tool.
 - Never print the secret access key, even partially.
 
 ## Never

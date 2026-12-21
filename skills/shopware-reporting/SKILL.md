@@ -44,7 +44,7 @@ Otherwise, **preferred: `shopware-entity-aggregate`.** It is a separate tool fro
 }
 ```
 
-Verified response shape (one bucket per currency actually present):
+Response shape (one bucket per currency present):
 
 ```json
 {"aggregations":{"per_currency":{"buckets":[
@@ -54,13 +54,13 @@ Verified response shape (one bucket per currency actually present):
 
 `key` is the `currencyId`; `count` is the order count for that currency; `revenue.sum` is its total. Resolve each `key` to an ISO code with `shopware-entity-search` on entity `currency` (filter `equals` `id`, include `isoCode`). Never print the raw currency id to the merchant.
 
-**Order count:** prefer a separate `shopware-entity-aggregate` call with a `count` aggregation (verified, shape below), not `_meta.total`. Combining a `count` aggregation with the `terms` aggregation above in one call is untested — use two calls, not one:
+**Order count:** prefer a separate `shopware-entity-aggregate` call with a `count` aggregation (shape below), not `_meta.total`. Run it separately from the `terms` aggregation above; do not combine both aggregations in one call:
 
 ```json
 {"aggregations": "[{\"name\":\"order_count\",\"type\":\"count\",\"field\":\"id\"}]"}
 ```
 
-Response: `{"aggregations":{"order_count":{"count":76}}}`. `_meta` does not exist on aggregate responses. Older shops wrapped the same object as `{"success":true,"data":{"aggregations":...}}`; read `aggregations` from whichever level it is on.
+Response: `{"aggregations":{"order_count":{"count":76}}}`. `_meta` does not exist on aggregate responses.
 
 **Fallback: paging**, if `shopware-entity-aggregate` fails or errors on this shop. Use `shopware-entity-search` on `order` with the same filter, `criteria.includes` limited to `amountTotal`, `amountNet`, `currencyId`, `orderDateTime`, `limit` 500, page until `_meta.total` is reached, sum per currency in memory. Order count then is `_meta.total` of a filtered search with `limit` 1. For more than 2,000 orders say it will take a moment, and suggest `SwagMcpMerchantTools` for faster reports.
 
@@ -82,7 +82,7 @@ Otherwise, **preferred: `shopware-entity-aggregate`** on entity `order_line_item
 }
 ```
 
-Verified response shape, one bucket per product actually sold:
+Response shape, one bucket per product sold:
 
 ```json
 {"aggregations":{"top_products":{"buckets":[
@@ -91,11 +91,11 @@ Verified response shape, one bucket per product actually sold:
 ]}}}
 ```
 
-Verified: a `limit` on the `terms` aggregation is accepted and truncates the bucket list, but does **not** sort it first, so it cannot be used to get "top N" — it just returns an arbitrary N buckets. A `sort`/`sorting` key on the `terms` aggregation errored (`Error while executing tool`, no further detail returned). So: omit `limit`, fetch all buckets, then sort by `qty.sum` descending yourself and take the top N. `key` is the `productId`; look up name and product number for the top N with `shopware-entity-search` on `product` (filter `equalsAny` `id`).
+A `limit` on the `terms` aggregation is accepted and truncates the bucket list, but does **not** sort it first, so it cannot be used to get "top N" — it just returns an arbitrary N buckets. A `sort`/`sorting` key on the `terms` aggregation errors with `Error while executing tool`. So: omit `limit`, fetch all buckets, then sort by `qty.sum` descending yourself and take the top N. `key` is the `productId`; look up name and product number for the top N with `shopware-entity-search` on `product` (filter `equalsAny` `id`).
 
 Revenue per product must follow the same currency rule as everywhere else in this skill (see "Rules for every report" above): `order_line_item.totalPrice` is in that line item's order currency, so a sum across orders in different currencies is not one real number. First find which currencies are actually present in the period — reuse the `per_currency` order aggregate from the Revenue section above, run for the same date range. If it has exactly one bucket (one currency), get revenue with a second `shopware-entity-aggregate` call on `order_line_item`: same period/type/cancelled filter, plus `equalsAny` on `productId` for the top N ids, with a `terms` aggregation on `productId` and a nested `sum` on `totalPrice` — this returns one revenue figure per product, in that one currency. If more than one currency is present, run that same second aggregate call once per currency (add an `equals` filter on `order.currencyId` each time), so each run yields one revenue-per-product figure in a single currency; report them as separate per-currency figures and never add the runs together. If running it once per currency is more than the merchant's question calls for, show quantity only for that period and say revenue is omitted because the period spans multiple currencies.
 
-This "omit `limit`, fetch all buckets" approach was only verified with a small catalog (6 buckets came back, unlimited). Whether the server caps the bucket count for a `terms` aggregation on a large catalog is untested, and a silent cap would truncate the ranking without any error. **Safety check:** after the call, if the number of buckets returned is suspiciously round (exactly 10, 25, 50, 100, 500 or similar) or the merchant's product catalog is large, do not trust the result as complete — switch to the paging fallback below over `order_line_item` for an exact answer instead. Always state in the answer which method (aggregate or paging) actually produced the ranking.
+**Safety check:** after the call, if the number of buckets returned is suspiciously round (exactly 10, 25, 50, 100, 500 or similar) or the merchant's product catalog is large, do not trust the result as complete — switch to the paging fallback below over `order_line_item` for an exact answer instead. Always state in the answer which method (aggregate or paging) actually produced the ranking.
 
 **Fallback: paging**, if the aggregate call fails, or the safety check above says the bucket list may be truncated. Page through `order_line_item` with the same filter, `includes` limited to `productId`, `label`, `quantity`, `totalPrice`, `order.currencyId`, and add up per `productId` **and** `order.currencyId` together in memory (a keyed sum, e.g. `(productId, currencyId) -> {quantity, revenue}`) — never combine line items in different currencies into one running total. This always fetches every matching line item (via `_meta.total`), so it cannot be truncated the way an unbounded `terms` aggregation might be.
 
