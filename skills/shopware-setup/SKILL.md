@@ -16,9 +16,7 @@ Guide the merchant step by step. One step at a time, wait for them to confirm ea
 
 ## 1. Check the Shopware version
 
-- Needed: Shopware **6.7.14.0 or later**. The MCP server is built in and on by default.
-- 6.7.0 to 6.7.13: the shop's developer must add `MCP_SERVER=1` to the shop's `.env` and install `symfony/mcp-bundle`. Recommend updating instead.
-- Below 6.7: not supported.
+- Needed: Shopware **6.7.16.0 or later**. The MCP server is built in and enabled by default.
 - Where to see it: Administration, bottom of the left menu, or Settings → System → Shopware Updates.
 
 ## 2. Create an integration key
@@ -58,7 +56,7 @@ Never ask the merchant to paste the secret into the chat. If they do, tell them 
 
 ## 4. Test the connection
 
-Check the available tool list for `shopware-toolsets-list`. If it is there, call it. If it is not there (most shops today), make one small read instead: `shopware-entity-search` on entity `sales_channel` with `limit: 1`. Either way, success is simply a call that returns with no error.
+Check the available tool list for `shopware-toolsets-list`, call it and confirm the `entity` and `order` toolsets are enabled. Success is a call that returns without an error (`isError` not set).
 
 If it succeeds, say "Connected." and suggest a first question, for example "Show me today's orders". If it fails, go to Troubleshooting below.
 
@@ -69,7 +67,7 @@ If it succeeds, say "Connected." and suggest a first question, for example "Show
 | 401 Unauthorized | Wrong or regenerated keys | Generate new keys, then reconfigure the plugin (`/plugin`) with the new values |
 | `/mcp` shows "Incompatible auth server: does not support dynamic client registration" | The shop rejected the keys (401); Claude Code then tries OAuth, which the shop does not support | Generate new keys in the Administration, reconfigure the plugin (`/plugin`) with the new values, then run `/mcp` to reconnect |
 | 403 Forbidden | Integration role lacks rights | Edit the role or use Administrator on a test shop |
-| 404 on `/api/_mcp` | Shopware older than 6.7.14, or MCP disabled | Check version (step 1) |
+| 404 on `/api/_mcp` | Shopware older than 6.7.16, or MCP disabled | Check version (step 1) |
 | Timeout or connection refused | Wrong URL, shop behind VPN, HTTP basic auth or firewall | Check the URL opens in a browser from this computer |
 | A tool is missing | Excluded in `shopware.mcp.allowed_tools` or not allowed for this integration | Ask the shop's developer to check both |
 | 429, "MCP endpoint throttled", or repeated tool errors | The shop is rate-limiting MCP requests | Wait a few minutes and try again; ask the shop's developer if it keeps happening |
@@ -87,4 +85,4 @@ bin/console plugin:install --activate SwagMcpMerchantTools
 bin/console cache:clear
 ```
 
-It is experimental and may change. Everything works without it.
+It is experimental and may change. Everything works without it. When installed, it contributes the `merchant-analytics`, `merchant-sales` and `merchant-catalog` toolsets; the plugin's MCP URL already selects them.

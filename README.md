@@ -12,7 +12,7 @@ Example prompts:
 
 ## Requirements
 
-- Shopware **6.7.14** or later (the MCP server is built in). 6.7.0–6.7.13 work if the shop's developer enabled the MCP server with `MCP_SERVER=1`.
+- Shopware **6.7.16** or later (the MCP server is built in).
 - The shop reachable from your computer over HTTPS.
 - An integration key for the shop (see below).
 - MCP access for that integration: in the Shopware Administration, open your integration → Edit MCP Allowlist → Enable all capabilities.
