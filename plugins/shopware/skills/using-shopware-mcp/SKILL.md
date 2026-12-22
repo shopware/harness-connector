@@ -8,7 +8,7 @@ description: >
   shop", "which Shopware tools do you have", "was hast du für Tools",
   "Shopware Tools anzeigen" or "warum siehst du meinen Shop nicht".
 metadata:
-  version: "0.1.1"
+  version: "1.0.0"
 ---
 
 # Using the Shopware MCP

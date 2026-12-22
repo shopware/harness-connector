@@ -9,7 +9,7 @@ description: >
   "Zugangsdaten einrichten", or when Shopware MCP calls fail with connection,
   401 or 403 errors.
 metadata:
-  version: "0.1.1"
+  version: "1.0.0"
 ---
 
 # Setting up Shopware for MCP

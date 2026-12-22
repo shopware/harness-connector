@@ -1,7 +1,7 @@
 {
   "name": "shopware",
   "displayName": "Shopware",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "description": "Connect Claude to your Shopware shop: manage orders, products, stock, prices and reports through the Shopware MCP server.",
   "author": { "name": "Shopware" },
   "license": "MIT",

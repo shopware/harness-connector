@@ -8,7 +8,7 @@ description: >
   to 50", "raise prices by 5%", "change the price of", "create a product",
   "deactivate product", "Preis ändern", "Lagerbestand" or "Produkt anlegen".
 metadata:
-  version: "0.1.1"
+  version: "1.0.0"
 ---
 
 # Managing Shopware products
