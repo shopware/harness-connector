@@ -1,18 +1,18 @@
 ---
-name: shopware-setup
+name: setting-up-shopware-for-mcp
 description: >
-  This skill should be used when the user asks to "connect Claude to my Shopware
-  shop", "set up the Shopware plugin", "create an integration key", "where do I get
-  the access key", "my shop is not connecting", "Shopware verbinden" or
+  Sets up a Shopware shop for the Shopware MCP server: version check,
+  integration key and limited role, MCP allowlist, connection details and
+  troubleshooting. Use when the user asks to "connect my Shopware shop", "set
+  up the Shopware plugin", "create an integration key", "where do I get the
+  access key", "my shop is not connecting", "Shopware verbinden" or
   "Zugangsdaten einrichten", or when Shopware MCP calls fail with connection,
   401 or 403 errors.
 metadata:
   version: "0.1.1"
 ---
 
-# Connect a Shopware shop
-
-Guide the merchant step by step. One step at a time, wait for them to confirm each.
+# Setting up Shopware for MCP
 
 ## 1. Check the Shopware version
 
@@ -25,8 +25,8 @@ Guide the merchant step by step. One step at a time, wait for them to confirm ea
 In the Shopware Administration:
 
 1. Settings → System → Integrations.
-2. Click **Add integration**. Name it "Claude".
-3. Access: for a test shop, tick **Administrator**. For a live shop, pick a role limited to what Claude needs (see below).
+2. Click **Add integration**. Name it "MCP client".
+3. Access: for a test shop, tick **Administrator**. For a live shop, pick a role limited to what the agent needs (see below).
 4. Save. Copy **Access key ID** (starts with `SWIA`) and **Secret access key** right away. The secret is shown only once. If it is lost, open the integration and click **Create new API key**.
 
 ### Recommended role for a live shop
@@ -65,25 +65,19 @@ Connect the client with three values:
 | Access key ID | Access key ID from step 2 |
 | Secret access key | Secret access key from step 2 |
 
-Never ask the merchant to paste the secret into the chat. If they do, tell them to generate new keys, because chat history is stored.
-
-### Claude Code
-
-Claude Code asks for the three values when the plugin is enabled. The access key ID and secret access key are masked as you type and stored securely: in the macOS Keychain on a Mac, or in Claude's local credentials file on other systems — not in a plain settings file.
-
-To change them later, run `/plugin` and reconfigure this plugin's options.
+The client prompts for the three values when the plugin is enabled. The access key ID and secret access key are masked as you type and stored by the client rather than in a plain settings file: in the OS keychain on macOS, or in the client's local credentials file on other systems. To change them later, reconfigure the plugin's options in the client.
 
 ## 5. Test the connection
 
 Check the available tool list for `shopware-toolsets-list`, call it and confirm the `entity` and `order` toolsets are enabled. Success is a call that returns without an error (`isError` not set).
 
-If it succeeds, say "Connected." and suggest a first question, for example "Show me today's orders". If it fails, go to Troubleshooting below.
+If it fails, go to Troubleshooting below.
 
 ## Troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| 401 Unauthorized | Wrong or regenerated keys. Since 6.7.17 a 401 on `/api/_mcp` can also advertise OAuth through `WWW-Authenticate: Bearer resource_metadata="..."`; the plugin authenticates with the integration keys. | Create a new API key, update the client configuration, and reconnect. In Claude Code, run `/plugin` and then `/mcp`. |
+| 401 Unauthorized | Wrong or regenerated keys. Since 6.7.17 a 401 on `/api/_mcp` can also advertise OAuth through `WWW-Authenticate: Bearer resource_metadata="..."`; the plugin authenticates with the integration keys. | Create a new API key, update the client configuration, and reconnect. |
 | Tool error `Missing privilege: ...` (`structuredContent.error.code` = `missing_privilege`) | Integration role lacks rights | Edit the role or use Administrator on a test shop |
 | 403 Forbidden: "Invalid Host header" or "Invalid Origin header" | Client host or origin is rejected | Connect with the shop hostname and a permitted origin. Add the client origin to `shopware.mcp.allowed_origins` |
 | 404 on `/api/_mcp` | Shopware older than 6.7.16 (the MCP server exists since 6.7.11), or the endpoint is unavailable | Check the version (step 1) and update to 6.7.16 or later |
@@ -91,21 +85,19 @@ If it succeeds, say "Connected." and suggest a first question, for example "Show
 | A tool is missing | Not selected in the integration's MCP allowlist, or the integration role lacks rights | Check the allowlist (step 3) and the role |
 | 429, "MCP endpoint throttled", or repeated tool errors | The shop is rate-limiting MCP requests | Wait a few minutes and try again; ask the shop's developer if it keeps happening |
 
-### Claude Code troubleshooting
+### Client troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `/mcp` shows "Incompatible auth server: does not support dynamic client registration" | The shop rejected the keys (401) and Claude Code tried OAuth. 6.7.17 supports OAuth only for clients registered in `shopware.api.oauth_clients`; there is no dynamic client registration. | Create a new API key, run `/plugin` to reconfigure the integration keys, then `/mcp` to reconnect. Use OAuth only after the developer registers a client id. |
-| `Missing required user configuration value` | The plugin is enabled without all required user configuration values. | Run `/plugin` and fill in Shop URL, Access key ID and Secret access key, or reinstall the plugin. |
-
-Never print the secret access key, even when troubleshooting.
+| The client reports "Incompatible auth server: does not support dynamic client registration" | The shop rejected the keys (401) and the client tried OAuth. 6.7.17 supports OAuth only for clients registered in `shopware.api.oauth_clients`; there is no dynamic client registration. | Create a new API key, reconfigure the plugin's integration keys, then reconnect the MCP server. Use OAuth only after the developer registers a client id. |
+| `Missing required user configuration value` | The plugin is enabled without all required user configuration values. | Reconfigure the plugin and fill in Shop URL, Access key ID and Secret access key, or reinstall the plugin. |
 
 ## Developer setup
 
 Create the integration from the shop server instead of the Administration:
 
 ```bash
-bin/console integration:create "Claude" --admin
+bin/console integration:create "MCP client" --admin
 ```
 
 ### Optional: SwagMcpMerchantTools

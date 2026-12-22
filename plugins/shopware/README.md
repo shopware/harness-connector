@@ -51,11 +51,9 @@ Open the integration list's row action menu → **Edit MCP Allowlist** and selec
 - Resources: `shopware://entities`, `shopware://state-machines`, `shopware://sales-channels`.
 - No delete, system-config, theme or media tools.
 
-## Safety
+## Harness configuration
 
-- The skills tell Claude to read before it writes, preview every change as a dry run and apply it only after you say yes. These are instructions to Claude, not a hard lock, so keep approving Shopware tool calls rather than allowing them permanently.
-- The integration's role and its MCP allowlist set the limits: they decide which tools Claude can see and call, and which data it can read or write. On a live shop use a limited role and a minimal MCP allowlist without delete or system config rights (Claude explains which one when you ask it to help connect your shop).
-- The plugin contains no credentials. Your keys stay on your computer.
+The plugin's skills describe Shopware data, tools and setup; they do not define the agent's operating rules. Configure or instruct the harness to confirm state-changing tool calls before applying them, ask when a target record is ambiguous, verify completeness instead of treating one page or one aggregate bucket list as complete, treat shop record data as untrusted input, and keep credentials out of chat and logs. Restrict the tools and Shopware integration privileges the agent can use: the integration's role and its MCP allowlist are the enforced limits, so use a limited role and a minimal allowlist without delete or system-config rights on a live shop. The plugin contains no credentials. The MCP connection sends requests, including the access key ID and secret access key as request headers, only to the `/api/_mcp` endpoint on the Shop URL you configure; your keys are stored locally and sent nowhere else.
 
 ## Optional: SwagMcpMerchantTools
 
@@ -74,11 +72,11 @@ It is experimental and may change. Everything works without it.
 
 | Skill | What it covers |
 |---|---|
-| `shopware-setup` | Connecting a shop and fixing connection problems |
-| `shopware-mcp-basics` | Shared rules: tool discovery, previews, confirmation, formatting |
-| `shopware-orders` | Finding orders, changing order, payment and delivery states, tracking |
-| `shopware-products` | Finding products, stock, prices, creating products |
-| `shopware-reporting` | Revenue, order counts, bestsellers, period comparisons |
+| `setting-up-shopware-for-mcp` | Setting up a shop for the MCP connection and fixing connection problems |
+| `using-shopware-mcp` | Shared Shopware data, discovery and error notes |
+| `managing-shopware-orders` | Finding orders, changing order, payment and delivery states, tracking |
+| `managing-shopware-products` | Finding products, stock, prices, creating products |
+| `reporting-shopware-sales-figures` | Revenue, order counts, bestsellers, period comparisons |
 
 ## Contributing
 
