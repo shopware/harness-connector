@@ -27,7 +27,7 @@ Each order has three state machines. Know which one the merchant means.
 
 ## Show one order
 
-If a `merchant-*` tool for orders is in the available tool list, call it with the order number.
+If `merchant-order-summary` is in the available tool list, call it with the order number.
 
 Otherwise `shopware-entity-search`, with associations inside the `criteria` string:
 

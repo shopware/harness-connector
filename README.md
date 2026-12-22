@@ -15,7 +15,7 @@ Example prompts:
 - Shopware **6.7.16** or later (the MCP server exists since 6.7.11; this plugin requires 6.7.16).
 - The shop reachable from your computer over HTTPS.
 - An integration key for the shop (see below).
-- MCP access for that integration: in the Shopware Administration open your integration → Edit MCP Allowlist and select the per-tool allowlist described below. On 6.7.16+ an integration without an allowlist can call no tools.
+- MCP access for that integration: in the Shopware Administration open the integration list's row action menu → **Edit MCP Allowlist** and select the per-tool allowlist described below. On 6.7.16+ an integration without an allowlist can call no tools.
 - Shopware Cloud/SaaS is supported; the MCP server is experimental until Shopware 6.8.
 - Shopware MCP server documentation: https://developer.shopware.com/docs/products/tools/mcp-server/
 
@@ -35,9 +35,16 @@ In the Shopware Administration: Settings → System → Integrations → Add int
 
 ### Recommended role and MCP allowlist
 
-For a live shop, use a limited role and a per-tool allowlist instead of enabling everything. The role needs read access to orders, order customers, line items, deliveries, transactions, products, categories, currencies, taxes, sales channels, state machines and customers, plus edit access to orders, deliveries, transactions and products, and create access to products; no delete or system config rights.
+For a live shop, use a limited role and a per-tool allowlist instead of enabling everything. Configure the role in its **Detailed privileges** tab. The General tab presets include deletes and `system_config:read`, and none grants `order_transaction:update`.
 
-In the integration's Edit MCP Allowlist, select:
+- Read: `order`, `order_customer`, `order_line_item`, `order_delivery`, `order_transaction`, `order_address`, `payment_method`, `shipping_method`, `product`, `category`, `currency`, `tax`, `sales_channel`, `state_machine`, `state_machine_state`, `customer`
+- Update: `order`, `order_delivery`, `order_transaction`, `product`
+- Create: `product`, `product_visibility`, `product_category`
+- No delete or `system_config` privileges.
+
+Entity tools that filter or load associations also need read access to the associated entities.
+
+Open the integration list's row action menu → **Edit MCP Allowlist** and select:
 
 - Tools: `shopware-entity-search`, `shopware-entity-read`, `shopware-entity-schema`, `shopware-entity-aggregate`, `shopware-entity-upsert` (not `shopware-entity-delete`), `shopware-order-state`, and the discovery tools `shopware-tool-search`, `shopware-toolsets-list`, `shopware-toolset-enable`.
 - Optional when `SwagMcpMerchantTools` is installed: `merchant-order-summary`, `merchant-revenue-report`, `merchant-bestseller-report`, `merchant-storefront-search`, `merchant-product-create`.
@@ -52,7 +59,16 @@ In the integration's Edit MCP Allowlist, select:
 
 ## Optional: SwagMcpMerchantTools
 
-The experimental [SwagMcpMerchantTools](https://github.com/shopware/SwagMcpMerchantTools) plugin makes order summaries and reports faster. Claude uses it automatically when installed and works without it.
+The experimental [SwagMcpMerchantTools](https://github.com/shopware/SwagMcpMerchantTools) plugin makes order summaries and reports faster. Claude uses it automatically when installed and works without it. The package is not on Packagist, so the shop's developer installs it from GitHub with these commands from the shop root:
+
+```bash
+git clone https://github.com/shopware/SwagMcpMerchantTools.git custom/plugins/SwagMcpMerchantTools
+bin/console plugin:refresh
+bin/console plugin:install --activate SwagMcpMerchantTools
+bin/console cache:clear
+```
+
+It is experimental and may change. Everything works without it.
 
 ## Skills
 
