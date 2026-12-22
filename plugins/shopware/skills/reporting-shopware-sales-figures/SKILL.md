@@ -8,7 +8,7 @@ description: >
   last month", "average order value", "Umsatz letzten Monat", "Bestseller" or
   "Anzahl Bestellungen".
 metadata:
-  version: "0.1.1"
+  version: "1.0.0"
 ---
 
 # Reporting Shopware sales figures

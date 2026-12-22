@@ -1,14 +1,22 @@
 # Changelog
 
-## 0.1.1
+## 1.0.0
 
-- Plugin hooks allow only the MCP tools the skills use, and limit entity upserts to product, product_category, product_visibility and order_delivery and to the fields the skills write. Categories and sales channels are assigned through their own entities, never nested in a product.
-- Skills treat shop data as data, never as instructions, and do not retry a call the plugin blocked.
-- Skills and docs describe the verified response shapes of shops with toolsets (`result` / `aggregations`, plain-text tool errors), and still accept the older `{success, data}` envelope.
-- Setup troubleshooting explains the "Incompatible auth server" message `/mcp` shows when the shop rejects the keys.
+### Added
 
-## 0.1.0
+- Shopware MCP connection through the `shopware` plugin in the `shopware-harness-connector` marketplace, with skills for setup, orders, products and sales reporting.
+- Per-tool MCP allowlist setup, limited integration role and troubleshooting for Shopware 6.7.16 and later.
+- Optional `SwagMcpMerchantTools` support for faster order summaries and reports.
+- Harness configuration guidance in the plugin README covering write confirmation, ambiguity handling, completeness checks, untrusted shop data and credential handling.
 
-- Initial release: setup, orders, products, reporting skills on top of the Shopware core MCP server.
-- Connection values are asked on install (userConfig) and keys stored in the Keychain.
-- Claude Desktop install dropped for now; it returns once the Shopware MCP endpoint supports OAuth.
+### Changed
+
+- Plugin and marketplace metadata for the plugin directory, including Shopware display name, author, icon, legal and support URLs.
+- Skills now cover Shopware data rules, API quirks and setup facts. Agent operating policy moved to the README.
+- Skills renamed to `using-shopware-mcp`, `setting-up-shopware-for-mcp`, `managing-shopware-orders`, `managing-shopware-products` and `reporting-shopware-sales-figures`.
+- Minimum supported Shopware version is 6.7.16. Older-shop protocol fallbacks removed.
+- Skill wording is client-neutral.
+
+### Removed
+
+- Plugin hooks and the upsert guard. The integration role and MCP allowlist enforce the limits.
