@@ -1,4 +1,4 @@
-# Shopware AI Toolkit
+# Shopware Harness Connector
 
 Operate your Shopware shop from Claude in plain language. Ask for today's orders, ship an order, fix a price, or get last month's revenue, without opening the Administration.
 
