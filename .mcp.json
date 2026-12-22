@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "shopware": {
+      "type": "http",
+      "url": "${user_config.shopware_url}/api/_mcp",
+      "headers": {
+        "sw-access-key": "${user_config.shopware_access_key_id}",
+        "sw-secret-access-key": "${user_config.shopware_secret_access_key}"
+      }
+    }
+  }
+}

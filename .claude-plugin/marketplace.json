@@ -1,0 +1,13 @@
+{
+  "name": "shopware-harness-connector",
+  "owner": {
+    "name": "Shopware AI Toolkit contributors"
+  },
+  "plugins": [
+    {
+      "name": "shopware",
+      "source": "./"
+    }
+  ],
+  "description": "Operate your Shopware shop from your preferred AI tool: orders, products, stock, reports and much more in plain language."
+}

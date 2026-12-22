@@ -1,0 +1,31 @@
+{
+  "name": "shopware",
+  "version": "0.1.1",
+  "description": "Operate your Shopware shop from your preferred AI tool: orders, products, stock, reports and much more in plain language.",
+  "author": { "name": "Shopware AI Toolkit contributors" },
+  "license": "MIT",
+  "keywords": ["shopware", "ecommerce", "mcp", "merchant"],
+  "mcpServers": "./.mcp.json",
+  "userConfig": {
+    "shopware_url": {
+      "type": "string",
+      "title": "Shop URL",
+      "description": "Your shop address without a trailing slash, e.g. https://shop.example.com",
+      "required": true
+    },
+    "shopware_access_key_id": {
+      "type": "string",
+      "title": "Access key ID",
+      "description": "Integration access key ID (starts with SWIA)",
+      "required": true,
+      "sensitive": true
+    },
+    "shopware_secret_access_key": {
+      "type": "string",
+      "title": "Secret access key",
+      "description": "Integration secret access key",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}
