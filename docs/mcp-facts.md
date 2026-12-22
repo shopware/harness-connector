@@ -4,12 +4,12 @@
 
 `mcp__plugin_shopware_shopware__<tool-name>`
 
-This is the prefix when the plugin is loaded via `--plugin-dir` (as `scripts/sw.sh` does, and as
+This is the prefix when the plugin is loaded via `--plugin-dir` (as `scripts/e2e.sh` does, and as
 end users load it). `mcp__shopware__<tool-name>` is a **different, narrower prefix that only
 appears when Claude Code is started from inside this repo**, because the repo's own
 `.mcp.json` is then also picked up as a project-scope MCP server named `"shopware"` — separate
 from, and in addition to, the plugin's copy of the same server. That project-scope pickup was a
-test artifact, not something an installed plugin exposes to its users, so `scripts/sw.sh` now
+test artifact, not something an installed plugin exposes to its users, so the test harness now
 `cd`s into a fresh `mktemp -d` directory before invoking `claude`, so the repo's `.mcp.json` is
 never auto-loaded and only the plugin-provided server is present.
 
@@ -319,7 +319,7 @@ actually rely on, or whether entity-search is the more reliable path for this fa
   whole-server prefix worked with no permission prompt. `mcp__shopware__<tool>` only appears when
   Claude Code is run from inside this repo, because the repo's own `.mcp.json` is then additionally
   loaded as a separate project-scope server — that is a test artifact of running from the repo
-  root, not something an installed plugin's users would see. `scripts/sw.sh` runs from a
+  root, not something an installed plugin's users would see. The test harness runs from a
   `mktemp -d` directory outside the repo so only the plugin-provided server is present.
 - No toolset/discovery mechanism exists (`shopware-toolsets-list`, "Enable every toolset")
   — all 14 tools are flat and available immediately. This part of the spec's plan does not
@@ -341,11 +341,11 @@ actually rely on, or whether entity-search is the more reliable path for this fa
   configured MCP servers/plugins (`/mcp` reported 23 servers total, 1 connected — the other
   22 are the user's personal `claude.ai` connectors in `needs-auth` state, not project
   config); it did not interfere with the shopware server itself or require a different flag,
-  so `scripts/sw.sh` was kept as specified.
+  so the test harness was kept as specified.
 
 ## Response shapes (verified 2026-12-17, Shopware 6.7.x with toolsets)
 
-No tool returned the exact version. Read-only calls via `scripts/sw.sh`, after
+No tool returned the exact version. Read-only calls via the test harness, after
 `shopware-toolset-enable` for `entity`. The `{success, data, _meta}` envelope recorded above
 (6.7.13.0, no toolsets) is gone on this shop; skills accept both.
 
