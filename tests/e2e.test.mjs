@@ -122,7 +122,7 @@ class McpClient {
     const result = await this.requestOk("initialize", {
       protocolVersion: "2025-06-18",
       capabilities: {},
-      clientInfo: { name: "shopware-ai-toolkit-e2e", version: "1.0" },
+      clientInfo: { name: "harness-connector-e2e", version: "1.0" },
     });
     const notified = await this.send({ jsonrpc: "2.0", method: "notifications/initialized" });
     assert.ok([200, 202, 204].includes(notified.status),
@@ -506,7 +506,7 @@ describe("Shopware MCP end-to-end", { concurrency: false }, () => {
         params: {
           protocolVersion: "2025-06-18",
           capabilities: {},
-          clientInfo: { name: "shopware-ai-toolkit-e2e", version: "1.0" },
+          clientInfo: { name: "harness-connector-e2e", version: "1.0" },
         },
       }),
     });
