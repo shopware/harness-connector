@@ -111,11 +111,12 @@ Otherwise `shopware-entity-upsert` on `product`. Required:
 | `taxId` | Search entity `tax` for the rate the merchant named (default: the shop's standard rate, ask if unclear) |
 | `price` | One entry for the default currency: search entity `currency` with filter `equals` `isSystemDefault` = true for its `id`, compute net from gross |
 
-Optional: `active` (default false for new products, say so), `description` (plain text: no quotes or line breaks).
+Optional: `active` (default false for new products, say so), `description`.
 
 Preview all fields, ask **Apply this change?**, apply after yes. The upsert result lists the new product's `id`.
 
-Categories and sales channels are separate confirmed changes after the product exists. Never nest them inside a `product` payload:
+Categories can be included in the product payload as nested `categories` objects with the category `id`. In the create call omit the product `id` so the product is created (e.g. `{"name": "...", "productNumber": "...", "categories": [{"id": "<categoryId>"}]}`); in a later upsert of an existing product include it (e.g. `{"id": "<productId>", "categories": [{"id": "<categoryId>"}]}`). Resolve category names to IDs first.
 
-- Category: `shopware-entity-upsert` on `product_category` with payload `{"productId": "...", "categoryId": "..."}`.
+Sales channels stay a separate confirmed change after the product exists. Never nest them inside a `product` payload:
+
 - Sales channel: new products are not visible in a sales channel until assigned. Offer to assign the storefront sales channel from `shopware://sales-channels` with `shopware-entity-upsert` on `product_visibility`, payload `{"productId": "...", "salesChannelId": "...", "visibility": 30}` (30 = visible everywhere).
