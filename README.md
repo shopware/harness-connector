@@ -8,6 +8,7 @@ Repository for the Shopware AI harness connector. The Claude Code plugin lives i
 claude plugin validate --strict .
 claude plugin validate --strict plugins/shopware
 claude plugin validate --strict --profile directory plugins/shopware
+claude plugin test plugins/shopware
 scripts/e2e.sh
 ```
 

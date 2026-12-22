@@ -14,6 +14,7 @@
   "icon": ".claude-plugin/icon.png",
   "keywords": ["shopware", "ecommerce", "mcp", "merchant"],
   "mcpServers": "./.mcp.json",
+  "types": "./types/index.d.ts",
   "userConfig": {
     "shopware_url": {
       "type": "string",
@@ -34,6 +35,55 @@
       "description": "Integration secret access key",
       "required": true,
       "sensitive": true
+    },
+    "dashboard_view": {
+      "type": "string",
+      "title": "Dashboard view",
+      "description": "What needs you today: band above the prompt, side pane, both, or off",
+      "options": ["band", "pane", "both", "off"],
+      "default": "band"
+    },
+    "low_stock_threshold": {
+      "type": "number",
+      "title": "Low stock threshold",
+      "description": "Products with this many items or fewer count as low stock on the dashboard",
+      "default": 3
+    },
+    "check_stuck_orders": {
+      "type": "boolean",
+      "title": "Health check: Stuck orders",
+      "description": "Daily, critical: orders ready to ship that are still open after 3 days",
+      "default": true
+    },
+    "check_payment_failures": {
+      "type": "boolean",
+      "title": "Health check: Payment failures rising",
+      "description": "Daily, critical: failed payments yesterday at least 3 and twice the usual daily number",
+      "default": true
+    },
+    "check_bestsellers_low_stock": {
+      "type": "boolean",
+      "title": "Health check: Bestsellers low on stock",
+      "description": "Daily, warning: top 20 sellers of the last 30 days with under a week of stock",
+      "default": true
+    },
+    "check_bestsellers_unavailable": {
+      "type": "boolean",
+      "title": "Health check: Bestsellers unavailable",
+      "description": "Daily, critical: top 20 sellers of the last 30 days that are inactive or out of stock",
+      "default": true
+    },
+    "check_sales_drop": {
+      "type": "boolean",
+      "title": "Health check: Sales drop",
+      "description": "Daily, warning: orders yesterday under 60% of the usual for that weekday",
+      "default": true
+    },
+    "check_unbuyable_products": {
+      "type": "boolean",
+      "title": "Health check: Products nobody can buy",
+      "description": "Weekly, warning: active in-stock products in no sales channel or category",
+      "default": true
     }
   }
 }

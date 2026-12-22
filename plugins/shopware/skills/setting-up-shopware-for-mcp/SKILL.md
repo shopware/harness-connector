@@ -33,7 +33,7 @@ In the Shopware Administration:
 
 Create a role under Settings → System → Users & permissions → Roles. Use the **Detailed privileges** tab. The General tab presets grant extra rights: `order:delete` (orders editor), product child deletes (products editor), and `system_config:read` (tax and sales channel viewer). No preset grants `order_transaction:update`.
 
-- Read: `order`, `order_customer`, `order_line_item`, `order_delivery`, `order_transaction`, `order_address`, `payment_method`, `shipping_method`, `product`, `category`, `currency`, `tax`, `sales_channel`, `state_machine`, `state_machine_state`, `customer`
+- Read: `order`, `order_customer`, `order_line_item`, `order_delivery`, `order_transaction`, `order_address`, `payment_method`, `shipping_method`, `product`, `category`, `currency`, `tax`, `sales_channel`, `state_machine`, `state_machine_state`, `customer`, `product_review`, `product_visibility`
 - Update: `order`, `order_delivery`, `order_transaction`, `product`
 - Create: `product`, `product_visibility`, `product_category`
 - No delete or `system_config` privileges.

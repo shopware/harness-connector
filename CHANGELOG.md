@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- "What needs me today" dashboard in Claude Code with twelve counts in four groups: orders (to ship, returns to refund), payments (to capture, awaiting, unpaid over 14 days, failed, chargebacks), catalog (oversold, out of stock, low stock) and customers (reviews to approve, business account requests). Shown as a band above the prompt and/or a side pane (`Dashboard view` and `Low stock threshold` settings, `/shop-today`). Needs `product_review:read` for review counts.
+- **Review** buttons in the dashboard pane and `/shop-fix <topic>` hand a finding to Claude as a prepared request; Claude lists the records and asks before each change.
+- Six health checks that run while Claude Code is open (stuck orders, payment failures rising, bestsellers low on stock or unavailable, sales drop, products nobody can buy), each with its own on/off setting, shown in the dashboard with **Review** and `/shop-fix` topics. Needs `product_visibility:read`.
+
 ## 1.0.0
 
 ### Added
