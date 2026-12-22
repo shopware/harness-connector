@@ -5,10 +5,9 @@ on:
     paths:
       - .claude-plugin/**
       - .github/workflows/**
-      - .mcp.json
       - LICENSE
+      - plugins/shopware/**
       - scripts/**
-      - skills/**
       - tests/**
   push:
     branches:
@@ -16,10 +15,9 @@ on:
     paths:
       - .claude-plugin/**
       - .github/workflows/**
-      - .mcp.json
       - LICENSE
+      - plugins/shopware/**
       - scripts/**
-      - skills/**
       - tests/**
   workflow_dispatch:
 
@@ -41,7 +39,8 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code@2.1.353
       - run: claude --version
       - run: claude plugin validate --strict .
-      - run: claude plugin validate --strict --profile directory .
+      - run: claude plugin validate --strict plugins/shopware
+      - run: claude plugin validate --strict --profile directory plugins/shopware
 
   e2e:
     needs: validate
