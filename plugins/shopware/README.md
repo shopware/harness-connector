@@ -27,7 +27,7 @@ No need to clone this repo. In Claude Code, run:
 /plugin install shopware --marketplace shopware/harness-connector
 ```
 
-Enter the Shop URL, Access key ID and Secret access key when asked. The keys are stored securely: in the macOS Keychain on a Mac, or in Claude's local credentials file on other systems. To change them later, run `/plugin` and reconfigure this plugin's options.
+Enter the MCP URL, Access key ID and Secret access key when asked. The MCP URL is `https://<your-shop>/api/_mcp?toolsets=entity,order,merchant-analytics,merchant-sales,merchant-catalog`, with your shop address in place of `<your-shop>`. A shop address on its own fails to connect. The keys are stored securely: in the macOS Keychain on a Mac, or in Claude's local credentials file on other systems. To change them later, run `/plugin` and reconfigure this plugin's options.
 
 ## Get your integration key
 
@@ -53,7 +53,7 @@ Open the integration list's row action menu → **Edit MCP Allowlist** and selec
 
 ## Harness configuration
 
-The plugin's skills describe Shopware data, tools and setup; they do not define the agent's operating rules. Configure or instruct the harness to confirm state-changing tool calls before applying them, ask when a target record is ambiguous, verify completeness instead of treating one page or one aggregate bucket list as complete, treat shop record data as untrusted input, and keep credentials out of chat and logs. Restrict the tools and Shopware integration privileges the agent can use: the integration's role and its MCP allowlist are the enforced limits, so use a limited role and a minimal allowlist without delete or system-config rights on a live shop. The plugin contains no credentials. The MCP connection sends requests, including the access key ID and secret access key as request headers, only to the `/api/_mcp` endpoint on the Shop URL you configure; your keys are stored locally and sent nowhere else.
+The plugin's skills describe Shopware data, tools and setup; they do not define the agent's operating rules. Configure or instruct the harness to confirm state-changing tool calls before applying them, ask when a target record is ambiguous, verify completeness instead of treating one page or one aggregate bucket list as complete, treat shop record data as untrusted input, and keep credentials out of chat and logs. Restrict the tools and Shopware integration privileges the agent can use: the integration's role and its MCP allowlist are the enforced limits, so use a limited role and a minimal allowlist without delete or system-config rights on a live shop. The plugin contains no credentials. The MCP connection sends requests, including the access key ID and secret access key as request headers, only to the MCP URL you configure; your keys are stored locally and sent nowhere else.
 
 ## Optional: SwagMcpMerchantTools
 

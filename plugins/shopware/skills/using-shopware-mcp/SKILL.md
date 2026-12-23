@@ -29,5 +29,5 @@ Shopware data and tool notes shared by the other `shopware-` skills.
 
 ## Errors
 
-- Connection refused, 401 or 403 on every call: the connection or keys are wrong. Follow `setting-up-shopware-for-mcp`.
+- Connection refused, 404, 401 or 403 on every call, or the MCP server does not connect: the MCP URL or the keys are wrong. Follow `setting-up-shopware-for-mcp`.
 - `missing_privilege` means the integration role lacks the needed rights. A tool missing from the available tool list may be excluded by the integration's MCP allowlist or role.

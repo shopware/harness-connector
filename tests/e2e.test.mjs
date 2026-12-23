@@ -28,8 +28,10 @@ function resolveEndpoint(pluginDir) {
   const config = readJson(path.join(pluginDir, ".mcp.json"));
   const server = config.mcpServers?.shopware;
   assert.ok(server && typeof server.url === "string", ".mcp.json must define an HTTP server named shopware");
+  const shopUrl = (process.env.SHOPWARE_URL || "").replace(/\/+$/, "");
+  assert.ok(shopUrl, "missing environment variable SHOPWARE_URL");
   const values = {
-    shopware_url: (process.env.SHOPWARE_URL || "").replace(/\/+$/, ""),
+    shopware_mcp_url: `${shopUrl}/api/_mcp?toolsets=entity,order,merchant-analytics,merchant-sales,merchant-catalog`,
     shopware_access_key_id: process.env.SHOPWARE_ACCESS_KEY_ID || "",
     shopware_secret_access_key: process.env.SHOPWARE_SECRET_ACCESS_KEY || "",
   };
@@ -49,7 +51,7 @@ function resolveEndpoint(pluginDir) {
   for (const [key, value] of Object.entries(server.headers || {})) {
     headers[key] = substitute(value, `server.headers.${key}`);
   }
-  return { url, headers, values };
+  return { url, headers, values, shopUrl };
 }
 
 function parseMessage(text) {
@@ -222,8 +224,8 @@ function allowlist(merchant) {
 
 async function ensureAllowlist() {
   if (!context.adminToken || context.allowlistSaved) return;
-  const id = await integrationId(context.values.shopware_url, context.adminToken, context.values.shopware_access_key_id);
-  await saveAllowlist(context.values.shopware_url, context.adminToken, id, allowlist(merchant));
+  const id = await integrationId(context.shopUrl, context.adminToken, context.values.shopware_access_key_id);
+  await saveAllowlist(context.shopUrl, context.adminToken, id, allowlist(merchant));
   context.allowlistSaved = true;
 }
 

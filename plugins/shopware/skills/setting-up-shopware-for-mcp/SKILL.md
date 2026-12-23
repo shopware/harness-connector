@@ -61,9 +61,11 @@ Connect the client with three values:
 
 | Setting | Value |
 |---|---|
-| Shop URL | Shop address without a trailing slash, e.g. `https://shop.example.com` |
+| MCP URL | Shop address with the MCP path and toolsets, e.g. `https://shop.example.com/api/_mcp?toolsets=entity,order,merchant-analytics,merchant-sales,merchant-catalog` |
 | Access key ID | Access key ID from step 2 |
 | Secret access key | Secret access key from step 2 |
+
+Give the user the full URL for their shop to paste; a shop address on its own does not connect.
 
 The client prompts for the three values when the plugin is enabled. The access key ID and secret access key are masked as you type and stored by the client rather than in a plain settings file: in the OS keychain on macOS, or in the client's local credentials file on other systems. To change them later, reconfigure the plugin's options in the client.
 
@@ -80,8 +82,8 @@ If it fails, go to Troubleshooting below.
 | 401 Unauthorized | Wrong or regenerated keys. Since 6.7.17 a 401 on `/api/_mcp` can also advertise OAuth through `WWW-Authenticate: Bearer resource_metadata="..."`; the plugin authenticates with the integration keys. | Create a new API key, update the client configuration, and reconnect. |
 | Tool error `Missing privilege: ...` (`structuredContent.error.code` = `missing_privilege`) | Integration role lacks rights | Edit the role or use Administrator on a test shop |
 | 403 Forbidden: "Invalid Host header" or "Invalid Origin header" | Client host or origin is rejected | Connect with the shop hostname and a permitted origin. Add the client origin to `shopware.mcp.allowed_origins` |
-| 404 on `/api/_mcp` | Shopware older than 6.7.16 (the MCP server exists since 6.7.11), or the endpoint is unavailable | Check the version (step 1) and update to 6.7.16 or later |
-| Timeout or connection refused | Wrong URL, shop behind VPN, HTTP basic auth or firewall | Check the URL opens in a browser from this computer |
+| 404 Not Found | The MCP URL is only the shop address or has a mistyped path or query, or Shopware is older than 6.7.16 (the MCP server exists since 6.7.11), or the endpoint is unavailable | Reconfigure the plugin with the full MCP URL from step 4, check the version (step 1) and update to 6.7.16 or later |
+| Timeout or connection refused | Wrong MCP URL, shop behind VPN, HTTP basic auth or firewall | Check the MCP URL from step 4 and that the URL is reachable in a browser from this computer |
 | A tool is missing | Not selected in the integration's MCP allowlist, or the integration role lacks rights | Check the allowlist (step 3) and the role |
 | 429, "MCP endpoint throttled", or repeated tool errors | The shop is rate-limiting MCP requests | Wait a few minutes and try again; ask the shop's developer if it keeps happening |
 
@@ -90,7 +92,7 @@ If it fails, go to Troubleshooting below.
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | The client reports "Incompatible auth server: does not support dynamic client registration" | The shop rejected the keys (401) and the client tried OAuth. 6.7.17 supports OAuth only for clients registered in `shopware.api.oauth_clients`; there is no dynamic client registration. | Create a new API key, reconfigure the plugin's integration keys, then reconnect the MCP server. Use OAuth only after the developer registers a client id. |
-| `Missing required user configuration value` | The plugin is enabled without all required user configuration values. | Reconfigure the plugin and fill in Shop URL, Access key ID and Secret access key, or reinstall the plugin. |
+| `Missing required user configuration value` | The plugin is enabled without all required user configuration values. | Reconfigure the plugin and fill in MCP URL, Access key ID and Secret access key, or reinstall the plugin. |
 
 ## Developer setup
 
