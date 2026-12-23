@@ -41,6 +41,8 @@ Otherwise use `shopware-entity-search` on `order` with associations `lineItems`,
 
 Cancelling an order does not refund the payment. Refunds are a separate `transactionAction: refund` (or `refund_partially`).
 
+A payment state change only records what happened: `paid` collects no money and `refund` sends none back. Capturing an authorized payment, refunding and answering a chargeback happen in the payment provider; change the state in Shopware only after the merchant confirms it was done there.
+
 ## Add a tracking code
 
 `shopware-order-state` has no tracking-code parameter. Tracking codes live on the delivery entity, so update the delivery with `shopware-entity-upsert`:

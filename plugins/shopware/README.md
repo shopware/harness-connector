@@ -37,7 +37,7 @@ In the Shopware Administration: Settings → System → Integrations → Add int
 
 For a live shop, use a limited role and a per-tool allowlist instead of enabling everything. Configure the role in its **Detailed privileges** tab. The General tab presets include deletes and `system_config:read`, and none grants `order_transaction:update`.
 
-- Read: `order`, `order_customer`, `order_line_item`, `order_delivery`, `order_transaction`, `order_address`, `payment_method`, `shipping_method`, `product`, `category`, `currency`, `tax`, `sales_channel`, `state_machine`, `state_machine_state`, `customer`
+- Read: `order`, `order_customer`, `order_line_item`, `order_delivery`, `order_transaction`, `order_address`, `payment_method`, `shipping_method`, `product`, `category`, `currency`, `tax`, `sales_channel`, `state_machine`, `state_machine_state`, `customer`, `product_review`, `product_visibility`
 - Update: `order`, `order_delivery`, `order_transaction`, `product`
 - Create: `product`, `product_visibility`, `product_category`
 - No delete or `system_config` privileges.
@@ -68,6 +68,36 @@ bin/console cache:clear
 
 It is experimental and may change. Everything works without it.
 
+## Dashboard: what needs you today
+
+In Claude Code the plugin shows what is waiting in your shop, refreshed every 5 minutes without using Claude:
+
+- 📦 Orders: to ship (paid, authorized or cash on delivery, not yet shipped), returns to refund (returned, still marked paid)
+- 💳 Payments: to capture (authorized, not yet collected), awaiting payment (last 14 days), unpaid for more than 14 days and not shipped yet (orders already shipped on invoice terms are left out; remind or cancel to free up stock), failed (last 7 days), chargebacks (last 30 days)
+- 🏷️ Catalog: oversold (stock below zero), out of stock, low stock
+- 👥 Customers: reviews to approve, business account requests: customers who signed up for a customer group with its own registration page, such as wholesale, and wait for you to accept them in Customers. Shown only when a customer group has sign-up turned on.
+
+In `/plugin` → shopware choose **Dashboard view**: `band` (one line above the prompt, the default), `pane` (a side pane), `both`, or `off`; and **Low stock threshold** (default 3). Type `/shop-today` to open the pane and refresh.
+
+To work on a finding, press **Review** next to it in the pane, or type `/shop-fix <topic>` (`ship`, `returns`, `capture`, `awaiting`, `unpaid`, `failed`, `chargebacks`, `oversold`, `out`, `low`, `reviews`, `accounts`; `/shop-fix` alone lists them). Claude lists the records and asks before each change. Capturing payments, refunds and chargeback evidence happen in your payment provider: Claude points you to the orders there and only records the result in Shopware. Approving reviews needs `product_review:update`; accepting business accounts needs `customer:update`. A `?` means a count could not be read: the pane gives the reason, usually a missing read privilege such as `product_review:read`. The business-account check reads `customer_group`; without that privilege the count is shown anyway.
+
+The dashboard needs a recent Claude Code (tested with 2.1.352). Older versions and other AI tools skip it; the skills and MCP connection work everywhere.
+
+### Health checks
+
+While Claude Code is open, six checks look at the shop on their own schedule. A check that fell due while Claude Code was closed runs at the next start. Results are kept between sessions and shown in a 🩺 **Health** section of the pane (critical first) and as `🩺 N critical` / `🩺 N warnings` in the band.
+
+| Check | When | Severity | Finds |
+|---|---|---|---|
+| Stuck orders | daily | critical | orders ready to ship that are still open after 3 days |
+| Payment failures rising | daily | critical | at least 3 failed payments yesterday, and twice the daily average of the week before |
+| Bestsellers low on stock | daily | warning | top 20 sellers of the last 30 days with under a week of stock left |
+| Bestsellers unavailable | daily | critical | top 20 sellers of the last 30 days that are inactive or out of stock |
+| Sales drop | daily | warning | orders yesterday under 60% of the usual for that weekday (shops with 5+ orders on that day) |
+| Products nobody can buy | weekly | warning | active, in-stock products in no sales channel or no category |
+
+Days are UTC days. Each check has its own `Health check: …` switch in `/plugin` → shopware; `Dashboard view: off` turns them all off. **Refresh** and `/shop-today` re-run the checks that show a finding. Work on one with its **Review** button or `/shop-fix <topic>` (`stuck`, `failures`, `bestsellers-low`, `bestsellers-out`, `sales-drop`, `unbuyable`). A `?` means the check could not run; it is retried after 15 minutes. The checks need `product_visibility:read`.
+
 ## Skills
 
 | Skill | What it covers |
@@ -82,6 +112,8 @@ It is experimental and may change. Everything works without it.
 
 ```bash
 claude plugin validate --strict .
+claude plugin validate --strict plugins/shopware
+claude plugin test plugins/shopware
 scripts/e2e.sh
 ```
 

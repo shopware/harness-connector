@@ -93,6 +93,7 @@ fi
 
 if [ "${E2E_SKIP_VALIDATE:-0}" != "1" ]; then
   claude plugin validate --strict "$PLUGIN_DIR"
+  claude plugin test "$PLUGIN_DIR"
 fi
 
 if [ -n "${SHOPWARE_URL:-}" ] || [ -n "${SHOPWARE_ACCESS_KEY_ID:-}" ] || [ -n "${SHOPWARE_SECRET_ACCESS_KEY:-}" ]; then

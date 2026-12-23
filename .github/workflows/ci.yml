@@ -41,6 +41,7 @@ jobs:
       - run: claude plugin validate --strict .
       - run: claude plugin validate --strict plugins/shopware
       - run: claude plugin validate --strict --profile directory plugins/shopware
+      - run: claude plugin test plugins/shopware
 
   e2e:
     needs: validate

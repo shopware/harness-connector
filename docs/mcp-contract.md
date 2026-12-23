@@ -25,3 +25,11 @@ The discovery meta-tools stay advertised and callable for every principal, but t
 ## Tool prefix in Claude Code
 
 Plugin-loaded installs expose tools under the `mcp__plugin_shopware_shopware__` prefix, for example `mcp__plugin_shopware_shopware__shopware-entity-search`. `claude mcp list` reports the server as `plugin:shopware:shopware`.
+
+## Dashboard counts
+
+The plugin's dashboard mod (`plugins/shopware/hooks/`) counts with `shopware-entity-aggregate`: `entity`, `filters` and `aggregations` as JSON strings, `[{"name":"n","type":"count","field":"id"}]`, read from `structuredContent.aggregations.n.count` (the shape `tests/e2e.test.mjs` asserts). A role without the entity's `:read` privilege answers `isError: true` with `structuredContent.error.code` = `missing_privilege`.
+
+"Latest" payment and delivery state are read through `order.primaryOrderTransaction` and `order.primaryOrderDelivery`.
+
+Claude Code versions without hooks modules (checked with 2.1.282) still load the plugin's skills and MCP server and skip the dashboard with a `hooks module not loaded` notice. Checked working on 2.1.352.
