@@ -79,6 +79,10 @@ for (const key of ["shopware_access_key_id", "shopware_secret_access_key"]) {
   if (option?.required !== true) fail(`userConfig.${key} must be required`);
   if (option?.sensitive !== true) fail(`userConfig.${key} must be sensitive`);
 }
+const server = JSON.parse(fs.readFileSync(path.join(process.argv[1], ".mcp.json"), "utf8")).mcpServers?.shopware;
+const reference = typeof server?.url === "string" ? server.url.match(/^\$\{user_config\.([A-Za-z0-9_]+)\}$/) : null;
+if (!reference) fail("mcpServers.shopware.url in .mcp.json must be one ${user_config.KEY} reference");
+if (!(reference[1] in (manifest.userConfig || {}))) fail(`.mcp.json references undefined userConfig.${reference[1]}`);
 ' "$PLUGIN_DIR" || exit 1
 
 if matches="$(cd "$REPO" && grep -rInE --include='*.md' --include='*.json' --exclude-dir=.git --exclude-dir=node_modules 'SWIA[A-Z0-9]{10,}' .)"; then

@@ -15,10 +15,10 @@
   "keywords": ["shopware", "ecommerce", "mcp", "merchant"],
   "mcpServers": "./.mcp.json",
   "userConfig": {
-    "shopware_url": {
+    "shopware_mcp_url": {
       "type": "string",
-      "title": "Shop URL",
-      "description": "Your shop address without a trailing slash, e.g. https://shop.example.com",
+      "title": "MCP URL",
+      "description": "Full MCP endpoint URL with the toolsets query, e.g. https://shop.example.com/api/_mcp?toolsets=entity,order,merchant-analytics,merchant-sales,merchant-catalog",
       "required": true
     },
     "shopware_access_key_id": {

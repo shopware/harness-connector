@@ -4,7 +4,7 @@ Contributor reference for Shopware MCP behaviour that `tools/list`, `resources/l
 
 ## Minimum version
 
-The plugin requires Shopware 6.7.16 or later. Releases before 6.7.16 lack the deny-by-default allowlist and the `structuredContent`/`isError` result shape, and `?toolsets=` in `.mcp.json` requires 6.7.15.
+The plugin requires Shopware 6.7.16 or later. Releases before 6.7.16 lack the deny-by-default allowlist and the `structuredContent`/`isError` result shape, and `?toolsets=` in the MCP URL requires 6.7.15.
 
 ## Wire format
 
